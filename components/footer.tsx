@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Phone, Twitter, Linkedin, Github, Youtube } from "lucide-react";
 
 const socialLinks = [
@@ -14,15 +15,29 @@ export function Footer() {
   return (
     <footer className="bg-secondary/30 border-t border-border">
       <div className="mx-auto max-w-4xl px-6 py-16 text-center">
-        {/* Logo */}
-        <Link href="/" className="inline-flex items-center gap-2 mb-6">
-          <span className="text-2xl font-bold tracking-tight">CallFlow</span>
-        </Link>
+        {/* Fancy Animated Logo */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="inline-block mb-8"
+        >
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative">
+              <span className="text-4xl font-bold tracking-tighter bg-clip-text text-accent bg-gradient-to-r from-foreground via-foreground to-muted-foreground group-hover:from-accent group-hover:to-accent/80 transition-all duration-500">
+                CallFlow&trade;
+              </span>
+              <span className="absolute -top-1 -right-3.5 text-[9px] font-bold text-accent/80">
+                ™
+              </span>
+            </div>
+          </Link>
+        </motion.div>
 
         {/* Description */}
-        <p className="text-sm text-muted-foreground leading-relaxed mb-8 max-w-md mx-auto">
-          Transform your customer support with Seamless integration, real-time analytics, and exceptional
-          experiences.
+        <p className="text-sm text-black font-semibold leading-relaxed mb-8 max-w-md mx-auto">
+          Transform your customer support with Seamless integration, real-time
+          analytics, and exceptional experiences.
         </p>
 
         {/* Social Links */}
@@ -44,7 +59,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border">
-          <p className="text-sm text-muted-foreground mb-4">
+          <p className="text-sm text-black font-semibold mb-4">
             © {new Date().getFullYear()} CallFlow, Inc. All rights reserved by
             Nahom Tewodros
           </p>

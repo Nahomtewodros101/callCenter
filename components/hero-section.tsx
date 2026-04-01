@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Headphones, BarChart3, Users, Zap } from "lucide-react";
+import Typewriter from "typewriter-effect";
+import { useAuth } from "@/lib/auth-context";
 
 export function HeroSection() {
   const [isVisible, setIsVisible] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
+  const { user, loading } = useAuth();
 
   useEffect(() => {
     setIsVisible(true);
@@ -18,14 +20,13 @@ export function HeroSection() {
     >
       {/* Split layout container */}
       <div className="relative z-0 grid grid-cols-1 lg:grid-cols-5 w-full h-full">
-        {/* LEFT: Image background - 40% on lg+ */}
+        {/* LEFT: Image background */}
         <div className="relative lg:col-span-2 h-full min-h-[50vh] lg:min-h-screen">
           {/* Background image */}
           <div
-            className="absolute inset-0  rounded-tl-full bg-cover bg-center bg-no-repeat"
+            className="absolute inset-0 rounded-br-full rounded-tl-full bg-cover bg-center bg-no-repeat"
             style={{
-              backgroundImage: `url('phone.jpg')`, // ← change this path
-              // You can also use: https://images.unsplash.com/... for testing
+              backgroundImage: `url('phone.jpg')`,
             }}
           ></div>
         </div>
@@ -41,27 +42,29 @@ export function HeroSection() {
                   : "opacity-0 translate-y-8"
               }`}
             >
-              <span className="block text-balance">Customer support</span>
               <span className="block text-balance">
-                that{" "}
+                transformation and partnership,
+              </span>
+
+              <span className="block text-balance">
+                Not just..
                 <span className="relative inline-block">
-                  <span className="relative z-10">scales</span>
-                  <span className="absolute bottom-2 left-0 right-0 h-4 bg-accent/30 -rotate-1 rounded" />
+                  <span className="relative z-10">handling calls.</span>
+                  <span className="absolute bottom-2 left-0 right-0 h-11 bg-accent/50 -rotate-1 rounded" />
                 </span>
               </span>
             </h1>
 
             {/* Subheadline */}
             <p
-              className={`max-w-2xl mx-auto lg:mx-0 text-lg sm:text-xl text-muted-foreground leading-relaxed mb-10 transition-all duration-700 delay-200 text-pretty ${
+              className={`max-w-xl tracking-tighter mx-auto lg:mx-0 text-lg sm:text-xl font-semibold leading-relaxed mb-10 transition-all duration-700 delay-200 text-pretty ${
                 isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-8"
               }`}
             >
-              Transform your call center with real-time analytics, seamless
-              integrations and powerful user & client management — delivering
-              exceptional experiences at any scale.
+              Transform your call center with real-time analytics, solid
+              integrations and powerful user & client management!
             </p>
 
             {/* Stats */}
@@ -73,9 +76,8 @@ export function HeroSection() {
               }`}
             >
               {[
-                { value: "10M+", label: "Calls Handled" },
-                { value: "99.9%", label: "Uptime SLA" },
-                { value: "45%", label: "Cost Reduction" },
+                { value: "10000+", label: "Calls Handled" },
+                { value: "99.9%", label: "Uptime Total" },
                 { value: "3min", label: "Avg Response" },
               ].map((stat, index) => (
                 <div key={index} className="text-center lg:text-left">
@@ -88,6 +90,30 @@ export function HeroSection() {
                 </div>
               ))}
             </div>
+
+            {/* Personalized Typewriter Message */}
+            {!loading && (
+              <div
+                className={`mt-12 text-lg font-semibold text-foreground transition-all duration-700 delay-700 ${
+                  isVisible
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 translate-y-8"
+                }`}
+              >
+                <Typewriter
+                  options={{
+                    strings: [
+                      user
+                        ? `Welcome back, ${user.name} ! Ready to manage your calls today?`
+                        : "Please login or sign up to go to your dedicated section or welcome if your just visiting 👋🏾 .",
+                    ],
+                    autoStart: true,
+                    loop: true,
+                    delay: 50,
+                  }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

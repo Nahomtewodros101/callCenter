@@ -72,11 +72,9 @@ export function TestimonialsSection() {
             Testimonials
           </span>
           <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-balance">
-            Loved by support teams worldwide
+            Loved by support <span className="text-accent">teams worldwide</span>
           </h2>
-          <p className="max-w-2xl mx-auto text-lg text-muted-foreground text-pretty">
-            See why thousands of companies that trust CallFlow 
-          </p>
+          
         </div>
 
         {/* Testimonials Grid */}
@@ -104,7 +102,7 @@ export function TestimonialsSection() {
               </p>
 
               {/* Author */}
-              <div className="flex items-center gap-3">
+              <div className="flex text-accent items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-sm font-medium">
                   {testimonial.avatar}
                 </div>

@@ -30,7 +30,7 @@ interface AuthContextType {
     company?: string;
   }) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
-  refreshSession: () => Promise<void>;
+  checkAuth: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -40,12 +40,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
-  const refreshSession = async () => {
+  const checkAuth = async () => {
     try {
       const res = await fetch("/api/auth/session");
       const data = await res.json();
       setUser(data.user);
-      
     } catch {
       setUser(null);
     } finally {
@@ -54,7 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    refreshSession();
+    checkAuth();
   }, []);
 
   const login = async (email: string, password: string) => {
@@ -70,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { success: false, error: data.error };
       }
 
-      await refreshSession();
+      await checkAuth();
       return { success: true };
     } catch {
       return { success: false, error: "Something went wrong" };
@@ -95,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { success: false, error: data.error };
       }
 
-      await refreshSession();
+      await checkAuth();
       return { success: true };
     } catch {
       return { success: false, error: "Something went wrong" };
@@ -110,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, signup, logout, refreshSession }}
+      value={{ user, loading, login, signup, logout, checkAuth }}
     >
       {children}
     </AuthContext.Provider>

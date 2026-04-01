@@ -40,8 +40,8 @@ export function LogosSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
-          <span className="font-semibold text-foreground">Trusted by many companies and their teams</span>{" "}
-          to deliver exceptional customer experiences
+          <span className="font-semibold tracking-tight text-2xl text-foreground">Trusted by many companies and their teams </span>
+          <span className="font-semibold text-2xl text-accent ">To deliver exceptional customer experiences</span>
         </p>
 
         <div className="relative overflow-hidden">
@@ -56,7 +56,7 @@ export function LogosSection() {
                 key={index}
                 className="flex-shrink-0 mx-8 flex items-center justify-center"
               >
-                <span className="text-2xl font-bold text-muted-foreground/60 hover:text-foreground transition-colors duration-300 cursor-default">
+                <span className="text-2xl font-bold text-muted-foreground/60 hover:text-accent transition-colors duration-300 cursor-default">
                   {logo}
                 </span>
               </div>

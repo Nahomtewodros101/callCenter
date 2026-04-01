@@ -3,7 +3,6 @@ import { HeroSection } from "@/components/hero-section";
 import { LogosSection } from "@/components/logos-section";
 import { FeaturesSection } from "@/components/features-section";
 import { SolutionsSection } from "@/components/solutions-section";
-import { PricingSection } from "@/components/pricing-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
 import { Footer } from "@/components/footer";
 
@@ -15,7 +14,6 @@ export default function Home() {
       <LogosSection />
       <FeaturesSection />
       <SolutionsSection />
-      <PricingSection />
       <TestimonialsSection />
       <Footer />
     </main>

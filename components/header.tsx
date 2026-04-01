@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
@@ -9,6 +10,7 @@ import { useAuth } from "@/lib/auth-context";
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,14 +19,18 @@ export function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  
 
-  const { user, loading, logout } = useAuth();
+  const { user, loading, logout, checkAuth } = useAuth();
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    checkAuth?.();
+  }, [pathname]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
 
   const navItems = [
     { label: "Features", href: "#features" },
     { label: "Solutions", href: "#solutions" },
-    { label: "Pricing", href: "#pricing" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -41,7 +47,9 @@ export function Header() {
           <div className="flex items-center gap-8">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
-              <span className="text-xl font-bold tracking-tight">CallFlow</span>
+              <span className="text-xl font-bold tracking-tight">
+                CallFlow&trade;
+              </span>
             </Link>
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-8">
@@ -69,15 +77,13 @@ export function Header() {
                     <p className="font-medium text-foreground">{user.name}</p>
                     <p className="text-muted-foreground">{user.email}</p>
                   </div>
-                  <Button variant="ghost" asChild>
-                    {user.role === "admin" ? (
+                  {user.role === "admin" && (
+                    <Button variant="ghost" asChild>
                       <Link href="/admin">Dashboard</Link>
-                    ) : (
-                      <></>
-                    )}
-                  </Button>
-                  <Button variant="ghost" onClick={() => logout()}>
-                    Logout
+                    </Button>
+                  )}
+                  <Button className="bg-accent  " variant="link" onClick={() => logout()}>
+                    Log out
                   </Button>
                 </>
               ) : (
@@ -142,18 +148,16 @@ export function Header() {
                   <p className="text-muted-foreground text-sm">{user.email}</p>
                 </div>
                 <div className="flex flex-col gap-3">
-                  <Button
-                    variant="ghost"
-                    className="justify-start text-lg"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    asChild
-                  >
-                    {user.role === "admin" ? (
+                  {user.role === "admin" && (
+                    <Button
+                      variant="ghost"
+                      className="justify-start text-lg"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      asChild
+                    >
                       <Link href="/admin">Dashboard</Link>
-                    ) : (
-                      <></>
-                    )}
-                  </Button>
+                    </Button>
+                  )}
                   <Button
                     variant="ghost"
                     className="justify-start text-lg"

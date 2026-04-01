@@ -1,6 +1,6 @@
 "use client";
 
-import { useState ,  startTransition } from "react";
+import { useState, startTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -158,9 +158,6 @@ export default function LoginPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-center"
           >
-            <div className="mb-8 mx-auto w-24 h-24 rounded-full bg-white/10 flex items-center justify-center">
-              <Phone className="h-12 w-12" />
-            </div>
             <h2 className="text-3xl font-bold mb-4">Welcome Back</h2>
             <p className="text-lg text-primary-foreground/80 max-w-md">
               Grate to see you again and we hope to attend to your needs as

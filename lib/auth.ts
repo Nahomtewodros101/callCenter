@@ -50,3 +50,4 @@ export async function getSessionFromRequest(request: NextRequest): Promise<UserP
   if (!token) return null
   return verifyToken(token)
 }
+  

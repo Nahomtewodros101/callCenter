@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { useEffect, useRef, useState } from "react"
+import { motion } from "framer-motion";
 import {
   Phone,
   Brain,
@@ -10,7 +10,7 @@ import {
   Zap,
   MessageSquare,
   Clock,
-} from "lucide-react"
+} from "lucide-react";
 
 const features = [
   {
@@ -61,74 +61,84 @@ const features = [
     description:
       "Crystal-clear audio with noise cancellation and adaptive bandwidth optimization.",
   },
-]
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: {
+    opacity: 0,
+    x: -50,
+    rotateY: -90,
+    rotateZ: -10,
+    scale: 0.8,
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    rotateY: 0,
+    rotateZ: 0,
+    scale: 1,
+  
+  },
+};
 
 export function FeaturesSection() {
-  const [visibleItems, setVisibleItems] = useState<number[]>([])
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  useEffect(() => {
-    const observers = itemRefs.current.map((ref, index) => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setVisibleItems((prev) => [...new Set([...prev, index])])
-          }
-        },
-        { threshold: 0.2 }
-      )
-
-      if (ref) observer.observe(ref)
-      return observer
-    })
-
-    return () => observers.forEach((observer) => observer.disconnect())
-  }, [])
-
   return (
-    <section id="features" className="py-24 lg:py-32 bg-background">
+    <section
+      id="features"
+      className="py-24 lg:py-32 bg-background overflow-hidden"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-16 lg:mb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 lg:mb-20"
+        >
           <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-sm font-medium mb-4">
             Features
           </span>
-          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-balance">
-            Everything you need to deliver
+          <h2 className="text-4xl lg:text-5xl font-bold tracking-tight mb-4  ">
+            Everything you need for
             <br />
-            <span className="relative inline-block mt-2">
-              exceptional support
+            <span className="relative text-balance inline-block mt-2">
+              <span className="text-accent">exceptional Workflow</span>
               <span className="absolute bottom-1 left-0 right-0 h-3 bg-accent/20 -z-10 rounded" />
             </span>
           </h2>
-          <p className="max-w-2xl mx-auto text-lg text-muted-foreground text-pretty">
-            Powerful features designed to help your team work smarter, respond
-            faster, and keep customers happy.
-          </p>
-        </div>
+        </motion.div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.1 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
           {features.map((feature, index) => {
-            const Icon = feature.icon
-            const isVisible = visibleItems.includes(index)
+            const Icon = feature.icon;
 
             return (
-              <div
+              <motion.div
                 key={index}
-                ref={(el) => {
-                  itemRefs.current[index] = el
-                }}
-                className={`group relative p-6 rounded-2xl border border-border bg-card hover:bg-secondary/50 hover:border-accent/30 transition-all duration-500 cursor-default ${
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                }`}
-                style={{ transitionDelay: `${index * 50}ms` }}
+                variants={cardVariants}
+                className="group relative p-6 rounded-2xl border border-border bg-card hover:bg-secondary/50 hover:border-accent/30 transition-all duration-500 cursor-default perspective-1000"
               >
                 {/* Icon */}
                 <div className="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-xl bg-secondary group-hover:bg-accent/20 transition-colors duration-300">
-                  <Icon className="w-6 h-6 text-foreground group-hover:text-accent transition-colors duration-300" />
+                  <Icon className="w-6 h-6 text-accent group-hover:text-foreground transition-colors duration-300" />
                 </div>
 
                 {/* Content */}
@@ -141,11 +151,11 @@ export function FeaturesSection() {
 
                 {/* Hover gradient */}
                 <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              </div>
-            )
+              </motion.div>
+            );
           })}
-        </div>
+        </motion.div>
       </div>
     </section>
-  )
+  );
 }
